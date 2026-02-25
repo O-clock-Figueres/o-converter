@@ -1,0 +1,35 @@
+/* Style de base pour chaque pièce */
+.room {
+  width: 40%;
+  padding: 10px;
+  border: 1px solid rgb(146, 145, 145);
+  border-radius: 5px;
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+/* Style pour une pièce allumée */
+.on {
+  background-color: #ffeb3b; /* Jaune clair */
+  color: #000; /* Texte noir */
+}
+
+/* Style pour une pièce éteinte */
+.off {
+  background-color: #f0f0f0; /* Gris clair */
+  color: #666; /* Texte gris foncé */
+}
+
+/* Bouton pour allumer/éteindre */
+.button {
+  padding: 8px 12px;
+  background-color: #007bff;
+  color: white;
+  border: none;
+  border-radius: 3px;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+}
+
+.button:hover {
+  background-color: #0056b3;
+}

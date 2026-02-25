@@ -1,22 +1,13 @@
 import { useState } from 'react';
 import './App.css';
-import currencies, { ICurrency } from './data/currencies'
+import Footer from './component/footer/Footer';
+import Currency from './component/currency/Currency';
+import currencies from './data/currencies';
+import Rooms from './component/rooms/Rooms';
 
 export default function App() {
 	// J'utilise le hook useState, pour stocker l'etat de la monnaie séléctionnée
-	const [currentCurency, setCurrentCurency] = useState(currencies[0])
-	//Je crée un état pour stocker si la monnaie est arrondie ou non
-	const [isRounded, setIsRounded] = useState(false)
-
-	//Je crée une fonction afin de séléctionner la monnaie voulue au click
-	function handleCurrencyClick(currency : ICurrency) {
-		setCurrentCurency(currency)
-	}
-
-	//Je crée une fonction afin d'arrondir / désarrondir le rate de la devise
-	function roundCurrencyRate() {
-		setIsRounded(!isRounded)
-	}
+	const [currentCurrency, setCurrentCurrency] = useState(currencies[0])
 
 	return (
 		<div className="app">
@@ -26,19 +17,22 @@ export default function App() {
 			</header>
 
 			<ul className="currencies">
-				{currencies.map((currency) => <li key={currency.code} className={`currency ${currency === currentCurency && 'selected'}`}>
-					<button onClick={() => handleCurrencyClick(currency)} type="button" className={`currency__button`}>
-						{currency.description}
-					</button>
-				</li>)
+				{currencies.map((currency) => <Currency 
+					key = {currency.description}
+					currency={currency}
+					currentCurrency={currentCurrency}
+					setCurrentCurrency={setCurrentCurrency}
+				/>)
 				}
 			</ul>
 
-			<footer className="result">
-				<div className="result__amount">{isRounded ? currentCurency.rate.toFixed(2) : currentCurency.rate}</div>
-				<div className="result__currency">{currentCurency.description}</div>
-				<button onClick={roundCurrencyRate} className='result__button'>{isRounded ? 'Raw' : 'Round'}</button>
-			</footer>
+			{/* exo Domotique */}
+			<Rooms/>
+
+			<Footer 
+				currentCurrency={currentCurrency}
+			/>
+
 		</div>
 	);
 }
